@@ -22,11 +22,16 @@
             animation: {
               'float': 'float 6s ease-in-out infinite',
               'spin-slow': 'spin 12s linear infinite',
+              'fade-in': 'fadeIn 1s ease-out forwards',
             },
             keyframes: {
               float: {
                 '0%, 100%': { transform: 'translateY(0)' },
                 '50%': { transform: 'translateY(-20px)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
               }
             }
           },
@@ -39,11 +44,12 @@
         width: 10px;
       }
       ::-webkit-scrollbar-track {
-        background: #1C1917;
+        background: #0C0A09;
       }
       ::-webkit-scrollbar-thumb {
-        background: #44403C;
+        background: #292524;
         border-radius: 5px;
+        border: 2px solid #0C0A09;
       }
       ::-webkit-scrollbar-thumb:hover {
         background: #F97316;
@@ -52,25 +58,31 @@
       .text-outline {
         text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
       }
+      
+      .glass-card {
+        background: rgba(28, 25, 23, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
     </style>
-    <script type="importmap">
+  <script type="importmap">
 {
   "imports": {
-    "react": "https://esm.sh/react@18.3.1",
-    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
-    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
-    "react-dom": "https://esm.sh/react-dom@18.3.1",
-    "lucide-react": "https://esm.sh/lucide-react@0.344.0?deps=react@18.3.1",
+    "react": "https://esm.sh/react@^19.2.4",
     "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/"
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
   }
 }
 </script>
-  </head>
+</head>
   <body class="bg-stone-950 text-stone-100 antialiased overflow-x-hidden selection:bg-orange-500 selection:text-white">
     <div id="root">
       <!-- Simple CSS Loader while React initializes -->
-      <div class="fixed inset-0 flex items-center justify-center bg-stone-950">
+      <div class="fixed inset-0 flex items-center justify-center bg-stone-950 z-50">
         <div class="relative w-24 h-24">
           <div class="absolute inset-0 border-4 border-stone-800 rounded-full"></div>
           <div class="absolute inset-0 border-4 border-t-orange-500 rounded-full animate-spin"></div>
